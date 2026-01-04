@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Gelen Kutusu{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Gelen Kutusu</h1>
+
+<div class="space-y-6">
+    {% for conversation in conversations %}
+    <a href="{% url 'conversation:detail' conversation.id %}" class="text-decoration-none text-dark">
+        <div class="card mb-3 p-3 shadow-sm hover:bg-light">
+            <div class="row g-0 align-items-center">
+                <div class="col-md-2">
+                    <img src="{{ conversation.item.image.url }}" class="img-fluid rounded-start"
+                        style="height: 80px; width: 80px; object-fit: cover;">
+                </div>
+                <div class="col-md-10">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ conversation.item.title }}</h5>
+                        <p class="card-text">
+                            {% for member in conversation.members.all %}
+                            {% if member != request.user %}
+                            <strong>Muhatap:</strong> {{ member.username }}
+                            {% endif %}
+                            {% endfor %}
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Son güncelleme: {{ conversation.modified_at}}
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% empty %}
+    <div class="alert alert-info">Henüz hiç mesajınız yok.</div>
+    {% endfor %}
+</div>
+{% endblock %}

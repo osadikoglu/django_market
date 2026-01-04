@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Vitrin Ürünleri</h2>
+
+<div class="row">
+    {% for item in items %}
+    <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card h-100"> {% if item.image %}
+            <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}"
+                style="height: 200px; object-fit: cover;">
+            {% else %}
+            <img src="https://via.placeholder.com/200" class="card-img-top" alt="Resim Yok">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ item.title }}</h5>
+                <p class="card-text text-muted">{{ item.category.name }}</p>
+                <h6 class="card-text text-primary">{{ item.price }} TL</h6>
+                <a href="{% url 'items:detail' item.id %}" class="btn btn-primary btn-sm w-100">İncele</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

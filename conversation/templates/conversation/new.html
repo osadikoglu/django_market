@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+
+{% block title %}İletişime Geç{% endblock %}
+
+{% block content %}
+<div class="w-50 mx-auto p-4 bg-light rounded">
+    <h2 class="mb-4">İletişime Geç</h2>
+
+    <form method="post" action=".">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.content }}
+        </div>
+
+        <button class="btn btn-primary">Mesajı Gönder</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Profilim{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <h2 class="mb-4">İlanlarım</h2>
+
+    {% if items %}
+    <div class="row">
+        {% for item in items %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.title }}</h5>
+                    <p class="text-primary">{{ item.price }} TL</p>
+
+                    <div>
+                        <a href="{% url 'items:detail' item.id %}" class="btn btn-outline-primary btn-sm">Görüntüle</a>
+                        <a href="{% url 'items:edit' item.id %}" class="btn btn-outline-secondary btn-sm">Düzenle</a>
+                        <a href="{% url 'items:delete' item.id %}" class="btn btn-outline-danger btn-sm">Sil</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        Henüz hiç ilan eklemediniz. <a href="{% url 'items:new' %}">Hemen ekleyin!</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
